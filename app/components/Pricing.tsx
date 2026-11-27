@@ -56,7 +56,7 @@ export default function Pricing() {
             >
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="text-xl font-bold">{p.name}</h3>
-                {p.featured && <span className="hl text-sm font-semibold">Most teams pick this</span>}
+                {p.featured && <span className="text-sm font-semibold text-ballpoint">Most teams pick this</span>}
               </div>
               <p className="mt-1 text-pencil">{p.blurb}</p>
               <p className="mt-6 flex items-baseline gap-2">

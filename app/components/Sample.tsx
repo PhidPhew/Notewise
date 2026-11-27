@@ -58,6 +58,9 @@ export default function Sample() {
         <Row first>
           <h3 className="text-2xl font-bold tracking-tight">Q3 launch sync</h3>
           <p className="mt-1 text-sm text-pencil">Tuesday 2 September, 32 minutes, with Maya, Dev, Priya and Tom</p>
+          <p className="mt-1 text-sm text-pencil">
+            Sent to <span className="font-semibold text-graphite">#launch-team</span> at <span className="tnum">10:34</span>, two minutes after the call
+          </p>
         </Row>
 
         <Row note="Written in plain sentences, so anyone who missed the call can catch up in a minute.">

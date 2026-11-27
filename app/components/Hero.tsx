@@ -35,8 +35,8 @@ export default function Hero() {
   const [run, setRun] = useState(0); // เปลี่ยนค่า = เล่น demo ใหม่
 
   return (
-    <section className="mx-auto grid max-w-6xl items-start gap-14 px-5 pb-16 pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:pt-20">
-      <div className="lg:pt-6">
+    <section className="mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:pt-20">
+      <div>
         <h1 className="text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-6xl">
           Leave the call with the notes already written.
         </h1>
@@ -77,10 +77,19 @@ function Stage({ reduce, onReplay }: { reduce: boolean; onReplay: () => void }) 
       {/* กระดาษโน้ตประชุม */}
       <div className="overflow-hidden rounded-xl border border-rule bg-sheet shadow-[0_1px_0_#dce3ee,0_18px_40px_-24px_rgba(35,64,194,0.35)] sm:mr-10">
         <div className="flex items-center justify-between border-b border-rule px-5 py-3 text-sm">
-          <span className="font-semibold">Q3 launch sync</span>
+          <span className="flex items-center gap-3">
+            <span className="flex -space-x-1.5" aria-hidden>
+              {["M", "D", "P", "T"].map((i) => (
+                <span key={i} className="grid h-6 w-6 place-items-center rounded-full border-2 border-sheet bg-rule text-[10px] font-bold text-graphite">
+                  {i}
+                </span>
+              ))}
+            </span>
+            <span className="font-semibold">Q3 launch sync</span>
+          </span>
           <span className="flex items-center gap-2 text-pencil">
             <span className="h-2 w-2 rounded-full bg-margin" aria-hidden />
-            <span className="tnum">Notewise is taking notes</span>
+            <span className="hidden sm:inline">Notewise is taking notes</span><span className="sm:hidden">Taking notes</span>
           </span>
         </div>
         <ol
@@ -98,7 +107,7 @@ function Stage({ reduce, onReplay }: { reduce: boolean; onReplay: () => void }) 
                 animate={{ opacity: 1, y: 0 }}
                 transition={at(LINE_START + i * LINE_GAP)}
               >
-                <span className="tnum hidden text-pencil/80 sm:block">{l.t}</span>
+                <span className="tnum hidden text-pencil sm:block">{l.t}</span>
                 <span className="font-semibold">{l.who}</span>
                 <span>
                   {l.before}
@@ -170,7 +179,7 @@ function Stage({ reduce, onReplay }: { reduce: boolean; onReplay: () => void }) 
             <button
               type="button"
               onClick={onReplay}
-              className="rounded px-1 text-pencil underline decoration-rule underline-offset-4 hover:text-graphite"
+              className="-my-2 rounded px-2 py-2 text-pencil underline decoration-rule underline-offset-4 hover:text-graphite"
             >
               Replay
             </button>
